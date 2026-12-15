@@ -11,3 +11,5 @@ test-results/
 playwright-report/
 /tmp/
 test/.emit-tmp/
+ci-emitted/
+saveproof.spec.ts
