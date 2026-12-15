@@ -1,0 +1,24 @@
+saveproof: driver: jsdom (requested)
+saveproof: ok   start-demo-app
+saveproof: ok   launch-driver
+saveproof: ok   login:primary
+saveproof: ok   open-page
+saveproof: ok   read-previous-value
+saveproof: ok   fill-field
+saveproof: ok   click-save
+saveproof: ok   wait-confirmation
+saveproof: reload: saw old at 66 ms
+saveproof: reload: saw old at 333 ms
+saveproof: reload: saw old at 593 ms
+saveproof: reload: saw old at 852 ms
+saveproof: reload: saw old at 1114 ms
+saveproof: reload: saw old at 1374 ms
+saveproof: reload: saw old at 1643 ms
+saveproof: reload: saw old at 1912 ms
+saveproof: reload: saw old at 2185 ms
+saveproof: reload: saw old at 2452 ms
+saveproof: reload: saw old at 2713 ms
+saveproof: reload: saw old at 2974 ms
+saveproof: reload: saw old at 3015 ms
+saveproof: ok   login:fresh-session
+saveproof: fresh-session: saw old at 3092 ms
