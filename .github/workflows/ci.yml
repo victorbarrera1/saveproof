@@ -47,12 +47,13 @@ jobs:
           BUG=$!
           sleep 2
           node dist/cli.js verify -c examples/profile.json --emit-test-file ci-emitted/saveproof.spec.ts || test $? -eq 1
-          if npx playwright test ci-emitted/saveproof.spec.ts --reporter=line; then
+          printf 'import { defineConfig } from "@playwright/test";\nexport default defineConfig({ testDir: "." });\n' > ci-emitted/playwright.config.ts
+          if npx playwright test -c ci-emitted --reporter=line; then
             echo "Emitted test passed against the buggy app" && exit 1
           fi
           kill $BUG
           node dist/cli.js demo-app --scenario correct --port 4173 > /tmp/fix.log 2>&1 &
           FIX=$!
           sleep 2
-          npx playwright test ci-emitted/saveproof.spec.ts --reporter=line
+          npx playwright test -c ci-emitted --reporter=line
           kill $FIX
