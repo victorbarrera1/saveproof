@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0",
+  "tool": {
+    "name": "saveproof",
+    "version": "0.1.0"
+  },
+  "name": "Profile display name (HTTP 200 with a logic error)",
+  "verdict": "fail",
+  "reason": "not_persisted_after_reload",
+  "summary": "The app said \"Saved\", but the new value was gone after reloading the page (waited 3000 ms).",
+  "misleadingConfirmation": true,
+  "scope": "account",
+  "deadlineMs": 3000,
+  "pollIntervalMs": 250,
+  "target": {
+    "kind": "demo",
+    "scenario": "http200-logic-error"
+  },
+  "page": "/profile",
+  "driver": {
+    "requested": "jsdom",
+    "used": "jsdom",
+    "reason": "requested",
+    "detail": "jsdom (no browser binary; trusted local apps only)"
+  },
+  "values": {
+    "written": "saveproof-mxog56s9-53a9d2",
+    "previous": "Ada Example",
+    "previousRedacted": false
+  },
+  "confirmation": {
+    "expected": "Saved",
+    "shown": true,
+    "atMs": 54
+  },
+  "writes": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:35073/api/profile",
+      "status": 200
+    }
+  ],
+  "steps": [
+    {
+      "step": "start-demo-app",
+      "ok": true,
+      "atMs": 1,
+      "durationMs": 6,
+      "detail": "scenario http200-logic-error on http://127.0.0.1:35073"
+    },
+    {
+      "step": "launch-driver",
+      "ok": true,
+      "atMs": 7,
+      "durationMs": 0,
+      "detail": "jsdom (no browser binary; trusted local apps only)"
+    },
+    {
+      "step": "login:primary",
+      "ok": true,
+      "atMs": 7,
+      "durationMs": 173
+    },
+    {
+      "step": "open-page",
+      "ok": true,
+      "atMs": 180,
+      "durationMs": 12,
+      "detail": "HTTP 200"
+    },
+    {
+      "step": "read-previous-value",
+      "ok": true,
+      "atMs": 192,
+      "durationMs": 1
+    },
+    {
+      "step": "fill-field",
+      "ok": true,
+      "atMs": 193,
+      "durationMs": 1
+    },
+    {
+      "step": "click-save",
+      "ok": true,
+      "atMs": 194,
+      "durationMs": 2
+    },
+    {
+      "step": "wait-confirmation",
+      "ok": true,
+      "atMs": 196,
+      "durationMs": 52,
+      "detail": "\"Saved\" shown"
+    },
+    {
+      "step": "login:fresh-session",
+      "ok": true,
+      "atMs": 3209,
+      "durationMs": 66
+    }
+  ],
+  "checks": [
+    {
+      "name": "reload",
+      "required": true,
+      "result": "fail",
+      "attempts": [
+        {
+          "atMs": 66,
+          "observed": "old"
+        },
+        {
+          "atMs": 333,
+          "observed": "old"
+        },
+        {
+          "atMs": 593,
+          "observed": "old"
+        },
+        {
+          "atMs": 852,
+          "observed": "old"
+        },
+        {
+          "atMs": 1114,
+          "observed": "old"
+        },
+        {
+          "atMs": 1374,
+          "observed": "old"
+        },
+        {
+          "atMs": 1643,
+          "observed": "old"
+        },
+        {
+          "atMs": 1912,
+          "observed": "old"
+        },
+        {
+          "atMs": 2185,
+          "observed": "old"
+        },
+        {
+          "atMs": 2452,
+          "observed": "old"
+        },
+        {
+          "atMs": 2713,
+          "observed": "old"
+        },
+        {
+          "atMs": 2974,
+          "observed": "old"
+        },
+        {
+          "atMs": 3015,
+          "observed": "old"
+        }
+      ],
+      "firstSeenAtMs": null,
+      "detail": "After the deadline it still shows the previous value (13 attempts)."
+    },
+    {
+      "name": "fresh-session",
+      "required": true,
+      "result": "fail",
+      "attempts": [
+        {
+          "atMs": 3092,
+          "observed": "old",
+          "httpStatus": 200
+        }
+      ],
+      "firstSeenAtMs": null,
+      "detail": "After the deadline it still shows the previous value (1 attempt)."
+    }
+  ],
+  "pageErrors": [],
+  "warnings": [],
+  "timings": {
+    "startedAt": "2026-12-15T08:35:31.160Z",
+    "totalMs": 3287
+  }
+}
