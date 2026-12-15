@@ -1,39 +1,13 @@
 
-> saveproof@0.1.0 test
+> saveproof@0.1.1 test
 > vitest run --project unit --project integration
 
 
- RUN  v3.2.7 <repo>
+ RUN  v5.1.2 <repo>
 
- ✓ |integration| test/integration/engine.test.ts (10 tests) 19613ms
-   ✓ acceptance criteria (jsdom driver) > passes a correct save in device and account scope  517ms
-   ✓ acceptance criteria (jsdom driver) > fails HTTP 200 with a false confirmation and the old value  2635ms
-   ✓ acceptance criteria (jsdom driver) > passes localStorage-only in device scope and fails it in account scope  2624ms
-   ✓ acceptance criteria (jsdom driver) > passes a delayed write that lands inside the deadline and fails one that lands after it  1259ms
-   ✓ acceptance criteria (jsdom driver) > is inconclusive when the second session cannot sign in  5259ms
-   ✓ engine on a new case (external URL config) > fails on the server reader when the value never reaches the server  1628ms
-   ✓ engine on a new case (external URL config) > is inconclusive when the primary login fails  5017ms
-   ✓ engine on a new case (external URL config) > refuses jsdom fallback for an external URL when Chromium is missing  348ms
- ✓ |integration| test/integration/cli.test.ts (7 tests) 7948ms
-   ✓ saveproof CLI > fails the misleading save, writes JSON only to stdout and emits a test  1150ms
-   ✓ saveproof CLI > passes the fixed save and honours --scope  364ms
-   ✓ saveproof CLI > reports inconclusive with exit code 2  5174ms
-   ✓ saveproof CLI > runs as a real process from dist/  1243ms
- ✓ |integration| test/integration/demo-script.test.ts (2 tests) 4393ms
-   ✓ npm run demo > catches both false confirmations, passes the fix and exits 0  4006ms
-   ✓ npm run demo > rejects an unknown driver with exit code 3  386ms
- ✓ |unit| test/unit/emit.test.ts (6 tests) 905ms
-   ✓ emitPlaywrightTest > produces files that type-check against @playwright/test  900ms
- ✓ |integration| test/integration/jsdom-driver.test.ts (6 tests) 670ms
- ✓ |integration| test/integration/demo-app.test.ts (6 tests) 405ms
-   ✓ demo app > applies the value only after the delay in delayed-write  310ms
- ✓ |unit| test/unit/config.test.ts (10 tests) 21ms
- ✓ |unit| test/unit/pointer-value.test.ts (4 tests) 5ms
- ↓ |integration| test/integration/engine-playwright.test.ts (5 tests | 5 skipped)
- ↓ |integration| test/integration/playwright-driver.test.ts (4 tests | 4 skipped)
 
  Test Files  8 passed | 2 skipped (10)
       Tests  51 passed | 9 skipped (60)
-   Start at  08:34:40
-   Duration  38.79s (transform 239ms, setup 0ms, collect 2.83s, tests 33.96s, environment 2ms, prepare 479ms)
+   Start at  08:39:08
+   Duration  37.29s (tests 93%, import 7%)
 

@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "tool": {
     "name": "saveproof",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "name": "Profile display name (HTTP 200 with a logic error)",
   "verdict": "fail",
@@ -18,25 +18,25 @@
   },
   "page": "/profile",
   "driver": {
-    "requested": "jsdom",
+    "requested": "auto",
     "used": "jsdom",
-    "reason": "requested",
+    "reason": "Chromium is not installed; jsdom is used for the built-in demo app",
     "detail": "jsdom (no browser binary; trusted local apps only)"
   },
   "values": {
-    "written": "saveproof-mxog56s9-53a9d2",
+    "written": "saveproof-mxogawfd-f5de27",
     "previous": "Ada Example",
     "previousRedacted": false
   },
   "confirmation": {
     "expected": "Saved",
     "shown": true,
-    "atMs": 54
+    "atMs": 55
   },
   "writes": [
     {
       "method": "POST",
-      "url": "http://127.0.0.1:35073/api/profile",
+      "url": "http://127.0.0.1:43783/api/profile",
       "status": 200
     }
   ],
@@ -44,60 +44,60 @@
     {
       "step": "start-demo-app",
       "ok": true,
-      "atMs": 1,
-      "durationMs": 6,
-      "detail": "scenario http200-logic-error on http://127.0.0.1:35073"
+      "atMs": 274,
+      "durationMs": 5,
+      "detail": "scenario http200-logic-error on http://127.0.0.1:43783"
     },
     {
       "step": "launch-driver",
       "ok": true,
-      "atMs": 7,
+      "atMs": 279,
       "durationMs": 0,
       "detail": "jsdom (no browser binary; trusted local apps only)"
     },
     {
       "step": "login:primary",
       "ok": true,
-      "atMs": 7,
-      "durationMs": 173
+      "atMs": 279,
+      "durationMs": 194
     },
     {
       "step": "open-page",
       "ok": true,
-      "atMs": 180,
-      "durationMs": 12,
+      "atMs": 473,
+      "durationMs": 17,
       "detail": "HTTP 200"
     },
     {
       "step": "read-previous-value",
       "ok": true,
-      "atMs": 192,
-      "durationMs": 1
+      "atMs": 490,
+      "durationMs": 0
     },
     {
       "step": "fill-field",
       "ok": true,
-      "atMs": 193,
+      "atMs": 491,
       "durationMs": 1
     },
     {
       "step": "click-save",
       "ok": true,
-      "atMs": 194,
-      "durationMs": 2
+      "atMs": 492,
+      "durationMs": 3
     },
     {
       "step": "wait-confirmation",
       "ok": true,
-      "atMs": 196,
+      "atMs": 495,
       "durationMs": 52,
       "detail": "\"Saved\" shown"
     },
     {
       "step": "login:fresh-session",
       "ok": true,
-      "atMs": 3209,
-      "durationMs": 66
+      "atMs": 3500,
+      "durationMs": 62
     }
   ],
   "checks": [
@@ -107,55 +107,55 @@
       "result": "fail",
       "attempts": [
         {
-          "atMs": 66,
+          "atMs": 68,
           "observed": "old"
         },
         {
-          "atMs": 333,
+          "atMs": 331,
           "observed": "old"
         },
         {
-          "atMs": 593,
+          "atMs": 603,
           "observed": "old"
         },
         {
-          "atMs": 852,
+          "atMs": 865,
           "observed": "old"
         },
         {
-          "atMs": 1114,
+          "atMs": 1134,
           "observed": "old"
         },
         {
-          "atMs": 1374,
+          "atMs": 1399,
           "observed": "old"
         },
         {
-          "atMs": 1643,
+          "atMs": 1668,
           "observed": "old"
         },
         {
-          "atMs": 1912,
+          "atMs": 1938,
           "observed": "old"
         },
         {
-          "atMs": 2185,
+          "atMs": 2201,
           "observed": "old"
         },
         {
-          "atMs": 2452,
+          "atMs": 2461,
           "observed": "old"
         },
         {
-          "atMs": 2713,
+          "atMs": 2720,
           "observed": "old"
         },
         {
-          "atMs": 2974,
+          "atMs": 2983,
           "observed": "old"
         },
         {
-          "atMs": 3015,
+          "atMs": 3008,
           "observed": "old"
         }
       ],
@@ -168,7 +168,7 @@
       "result": "fail",
       "attempts": [
         {
-          "atMs": 3092,
+          "atMs": 3081,
           "observed": "old",
           "httpStatus": 200
         }
@@ -180,7 +180,7 @@
   "pageErrors": [],
   "warnings": [],
   "timings": {
-    "startedAt": "2026-12-15T08:35:31.160Z",
-    "totalMs": 3287
+    "startedAt": "2026-12-15T08:39:57.375Z",
+    "totalMs": 3576
   }
 }
