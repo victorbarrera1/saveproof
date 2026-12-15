@@ -1,4 +1,4 @@
-# Entrega: SaveProof 0.1.0
+# Entrega: SaveProof 0.1.1
 
 **Estado:** MVP completo y probado con el driver jsdom. Listo para publicar cuando lo
 autorices. Nada se ha subido a GitHub ni a npm.
@@ -26,7 +26,7 @@ solo para revisar apps propias con el driver `playwright`.
 
 ## Versiones usadas
 
-Node 22.23.5, npm 10.9.9, TypeScript 5.9.3, Vitest 3.2.7, @modelcontextprotocol/sdk 1.32.2,
+Node 22.23.5, npm 10.9.9, TypeScript 5.9.3, Vitest 5.1.2, @modelcontextprotocol/sdk 1.32.2,
 playwright 1.66.0, jsdom 31.3.0, zod 4.6.7. Linux.
 
 ## Resultados (ejecutados de verdad, 15 dic 2026)
@@ -34,10 +34,11 @@ playwright 1.66.0, jsdom 31.3.0, zod 4.6.7. Linux.
 | Prueba | Resultado | Evidencia |
 | --- | --- | --- |
 | `npm run typecheck` | sin errores | salida de consola |
+| `npm audit` | 0 vulnerabilidades | `evidencia/npm-audit.txt` |
 | `npm test` | 51 pasan, 9 omitidas, 0 fallan (10 archivos: 8 pasan, 2 omitidos) | `evidencia/npm-test.txt` |
 | `npm run test:mcp` | 5 de 5 pasan | `evidencia/npm-test-mcp.txt` |
 | `npm run demo` | 3 de 3 veredictos esperados, sale con 0 | `evidencia/npm-demo.txt` |
-| `verify --config examples/profile.json` | `fail`, `not_persisted_after_reload`, salida 1 (esperado) | `evidencia/verify-profile.json` |
+| `verify --config examples/profile.json` (driver `auto`, cae a jsdom por ser la demo) | `fail`, `not_persisted_after_reload`, salida 1 (esperado) | `evidencia/verify-profile.json` |
 
 Las **9 pruebas omitidas** son las que necesitan Chromium real (contrato del driver
 Playwright y los criterios de aceptación con Chromium). En este entorno no se pudo
@@ -53,6 +54,13 @@ Criterios de aceptación del encargo (verificados con jsdom):
 | Solo localStorage pasa en device y falla en account | pass / fail `not_visible_in_fresh_session` |
 | Escritura confirmada dentro del plazo pasa | pass (y falla si llega después del plazo) |
 | La segunda sesión no puede autenticarse | inconclusive `fresh_session_login_failed` |
+
+## Versión 0.1.1
+
+La 0.1.0 se cerró y luego, al verificar el ZIP en una copia limpia, `npm audit` mostró
+2 alertas críticas (tinypool) y 1 moderada (@vitest/mocker), todas en dependencias de
+desarrollo. La 0.1.1 sube Vitest de 3.2.7 a 5.1.2 y deja 0 alertas. Ninguna de las dos
+versiones salió de este entorno.
 
 ## Servidor MCP
 
