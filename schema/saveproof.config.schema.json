@@ -1,0 +1,254 @@
+{
+  "$id": "https://github.com/victorbarrera1/saveproof/blob/main/schema/saveproof.config.schema.json",
+  "title": "SaveProof config",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "number",
+      "const": 1,
+      "description": "Config format version."
+    },
+    "name": {
+      "description": "Human name for this check.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "target": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "demo": {
+              "type": "string",
+              "enum": [
+                "correct",
+                "http200-logic-error",
+                "local-only",
+                "delayed-write",
+                "invalid-session"
+              ],
+              "description": "Built-in synthetic scenario to start on a free local port."
+            },
+            "writeDelayMs": {
+              "description": "Only for 'delayed-write': how long the demo server waits before applying a save. Default 1200.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60000
+            }
+          },
+          "required": [
+            "demo"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "baseUrl": {
+              "type": "string",
+              "format": "uri",
+              "description": "Base URL of the app under test, for example http://127.0.0.1:3000."
+            }
+          },
+          "required": [
+            "baseUrl"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "page": {
+      "type": "string",
+      "pattern": "^\\/[^\\s]*$",
+      "description": "Page that holds the form."
+    },
+    "field": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Input or textarea whose value is changed and checked."
+    },
+    "saveButton": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Control that saves the form."
+    },
+    "expectedMessage": {
+      "description": "Confirmation text the app shows after saving, for example 'Saved'.",
+      "type": "string",
+      "minLength": 1
+    },
+    "messageSelector": {
+      "description": "Where the confirmation appears. Defaults to the whole page.",
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "default": "device",
+      "description": "device: the value must survive a reload. account: it must also appear in a clean browser after a new sign-in.",
+      "type": "string",
+      "enum": [
+        "device",
+        "account"
+      ]
+    },
+    "deadlineMs": {
+      "default": 5000,
+      "description": "How long a save may take to become visible, per check.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120000
+    },
+    "pollIntervalMs": {
+      "default": 250,
+      "description": "Wait between reloads while the deadline has not passed.",
+      "type": "integer",
+      "minimum": 50,
+      "maximum": 10000
+    },
+    "valuePrefix": {
+      "default": "saveproof-",
+      "description": "Prefix of the unique synthetic value typed into the field.",
+      "type": "string",
+      "maxLength": 40,
+      "pattern": "^[\\w .:-]*$"
+    },
+    "login": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^\\/[^\\s]*$",
+          "description": "Login page path."
+        },
+        "steps": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "const": "fill"
+                  },
+                  "selector": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Playwright selector (CSS, text=, role=...). The jsdom driver accepts CSS only."
+                  },
+                  "value": {
+                    "type": "string",
+                    "description": "Text to type. Use ${env:NAME} to read it from an environment variable."
+                  }
+                },
+                "required": [
+                  "action",
+                  "selector",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "const": "click"
+                  },
+                  "selector": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Playwright selector (CSS, text=, role=...). The jsdom driver accepts CSS only."
+                  }
+                },
+                "required": [
+                  "action",
+                  "selector"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "success": {
+          "type": "object",
+          "properties": {
+            "selector": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Playwright selector (CSS, text=, role=...). The jsdom driver accepts CSS only."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "description": "What proves the sign-in worked: an element, a text on the page, or both."
+        }
+      },
+      "required": [
+        "path",
+        "steps",
+        "success"
+      ],
+      "additionalProperties": false
+    },
+    "serverReader": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^\\/[^\\s]*$",
+          "description": "JSON endpoint read with the session's cookies."
+        },
+        "pointer": {
+          "type": "string",
+          "pattern": "^(\\/.*)?$",
+          "description": "RFC 6901 JSON Pointer to the saved value in the response."
+        }
+      },
+      "required": [
+        "path",
+        "pointer"
+      ],
+      "additionalProperties": false
+    },
+    "timeouts": {
+      "default": {
+        "navigationMs": 15000,
+        "actionMs": 5000
+      },
+      "type": "object",
+      "properties": {
+        "navigationMs": {
+          "default": 15000,
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 120000
+        },
+        "actionMs": {
+          "default": 5000,
+          "type": "integer",
+          "minimum": 250,
+          "maximum": 60000
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "target",
+    "page",
+    "field",
+    "saveButton"
+  ],
+  "additionalProperties": false
+}
