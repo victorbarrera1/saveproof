@@ -1,6 +1,6 @@
 {
   "name": "saveproof",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Prove that a form really saved: reload, sign in from a clean browser and check the value is still there.",
   "license": "MIT",
   "author": "Víctor Barrera (https://github.com/victorbarrera1)",
