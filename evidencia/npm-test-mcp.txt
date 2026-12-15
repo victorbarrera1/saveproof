@@ -1,20 +1,17 @@
 
-> saveproof@0.1.0 test:mcp
+> saveproof@0.1.1 test:mcp
 > npm run build && vitest run --project mcp
 
 
-> saveproof@0.1.0 build
+> saveproof@0.1.1 build
 > tsc -p tsconfig.json
 
 
- RUN  v3.2.7 <repo>
+ RUN  v5.1.2 <repo>
 
- ✓ |mcp| test/mcp/server.test.ts (5 tests) 1853ms
-   ✓ saveproof MCP server over stdio > fails the misleading save of the demo (config file)  1047ms
-   ✓ saveproof MCP server over stdio > passes the fixed demo (inline config)  370ms
 
  Test Files  1 passed (1)
       Tests  5 passed (5)
-   Start at  08:35:21
-   Duration  2.17s (transform 41ms, setup 0ms, collect 112ms, tests 1.85s, environment 0ms, prepare 51ms)
+   Start at  08:39:47
+   Duration  2.58s (tests 95%, import 5%, transform 1%)
 

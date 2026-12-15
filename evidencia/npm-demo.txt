@@ -1,9 +1,9 @@
 
-> saveproof@0.1.0 demo
+> saveproof@0.1.1 demo
 > npm run build && node dist/demo.js
 
 
-> saveproof@0.1.0 build
+> saveproof@0.1.1 build
 > tsc -p tsconfig.json
 
 
@@ -12,15 +12,15 @@ FAIL  demo http200-logic-error
   The app said "Saved", but the new value was gone after reloading the page (waited 1500 ms).
 
   scope: account   deadline: 1500 ms   driver: jsdom
-  wrote: "saveproof-mxog53qy-986361"   previous: "Ada Example"
-  confirmation "Saved": shown after 53 ms
+  wrote: "saveproof-mxogat37-f6bbaa"   previous: "Ada Example"
+  confirmation "Saved": shown after 57 ms
   writes: POST /api/profile -> 200
 
   FAIL         reload         After the deadline it still shows the previous value (7 attempts).
-                              seen: old@62ms old@327ms old@591ms old@851ms old@1112ms old@1372ms old@1514ms
+                              seen: old@70ms old@345ms old@614ms old@876ms old@1144ms old@1407ms old@1517ms
   FAIL         fresh-session  After the deadline it still shows the previous value (1 attempt).
-                              seen: old@1539ms
-  total: 2007 ms
+                              seen: old@1595ms
+  total: 2107 ms
 --> expected FAIL, got FAIL: detector right
 
 === 2/3 Bug: value kept only in localStorage, then sign in from a clean browser
@@ -28,31 +28,31 @@ FAIL  demo local-only
   The app said "Saved", but a clean browser signed in to the same account still sees the old value. The change only lives on this device.
 
   scope: account   deadline: 1500 ms   driver: jsdom
-  wrote: "saveproof-mxog54zz-2e33a9"   previous: "Ada Example"
+  wrote: "saveproof-mxogaudy-5412d1"   previous: "Ada Example"
   confirmation "Saved": shown after 2 ms
   writes: none (no request left the page)
 
-  PASS         reload         New value seen 9 ms after saving.
-                              seen: new@9ms
+  PASS         reload         New value seen 12 ms after saving.
+                              seen: new@12ms
   FAIL         fresh-session  After the deadline it still shows the previous value (7 attempts).
-                              seen: old@78ms old@336ms old@596ms old@855ms old@1114ms old@1373ms old@1513ms
-  total: 1594 ms
+                              seen: old@91ms old@358ms old@619ms old@880ms old@1142ms old@1404ms old@1521ms
+  total: 1606 ms
 --> expected FAIL, got FAIL: detector right
 
 === 3/3 Fix: the same form with a real server write
 PASS  demo correct
-  The new value was still there after a reload and in a clean signed-in browser (visible 130 ms after saving).
+  The new value was still there after a reload and in a clean signed-in browser (visible 91 ms after saving).
 
   scope: account   deadline: 1500 ms   driver: jsdom
-  wrote: "saveproof-mxog5680-c4c349"   previous: "Ada Example"
-  confirmation "Saved": shown after 52 ms
+  wrote: "saveproof-mxogavmc-b52891"   previous: "Ada Example"
+  confirmation "Saved": shown after 53 ms
   writes: POST /api/profile -> 200
 
-  PASS         reload         New value seen 60 ms after saving.
-                              seen: new@60ms
-  PASS         fresh-session  New value seen 130 ms after saving.
-                              seen: new@130ms
-  total: 201 ms
+  PASS         reload         New value seen 62 ms after saving.
+                              seen: new@62ms
+  PASS         fresh-session  New value seen 91 ms after saving.
+                              seen: new@91ms
+  total: 168 ms
 --> expected PASS, got PASS: detector right
 
 Demo OK: SaveProof caught both false "Saved" messages and passed the fix.
