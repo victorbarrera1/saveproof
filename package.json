@@ -1,0 +1,71 @@
+{
+  "name": "saveproof",
+  "version": "0.0.0",
+  "description": "Prove that a form really saved: reload, sign in from a clean browser and check the value is still there.",
+  "license": "MIT",
+  "author": "Víctor Barrera (https://github.com/victorbarrera1)",
+  "homepage": "https://github.com/victorbarrera1/saveproof#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/victorbarrera1/saveproof.git"
+  },
+  "bugs": {
+    "url": "https://github.com/victorbarrera1/saveproof/issues"
+  },
+  "keywords": [
+    "playwright",
+    "mcp",
+    "model-context-protocol",
+    "testing",
+    "persistence",
+    "forms",
+    "ai-agents",
+    "e2e"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "saveproof": "dist/cli.js",
+    "saveproof-mcp": "dist/mcp/server.js"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "examples",
+    "README.md",
+    "README.es.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run --project unit --project integration",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:mcp": "npm run build && vitest run --project mcp",
+    "demo": "npm run build && node dist/demo.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "jsdom": "31.3.0",
+    "playwright": "1.66.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/jsdom": "30.0.0",
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}
