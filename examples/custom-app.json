@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema/saveproof.config.schema.json",
+  "version": 1,
+  "name": "My app: nickname on the settings page",
+  "target": {
+    "baseUrl": "http://localhost:3000"
+  },
+  "page": "/settings",
+  "field": "input[name=nickname]",
+  "saveButton": "button[type=submit]",
+  "expectedMessage": "Changes saved",
+  "scope": "account",
+  "deadlineMs": 5000,
+  "login": {
+    "path": "/login",
+    "steps": [
+      {
+        "action": "fill",
+        "selector": "#email",
+        "value": "${env:APP_TEST_EMAIL}"
+      },
+      {
+        "action": "fill",
+        "selector": "#password",
+        "value": "${env:APP_TEST_PASSWORD}"
+      },
+      {
+        "action": "click",
+        "selector": "button[type=submit]"
+      }
+    ],
+    "success": {
+      "text": "Signed in"
+    }
+  },
+  "serverReader": {
+    "path": "/api/me",
+    "pointer": "/nickname"
+  }
+}

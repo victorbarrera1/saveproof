@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/saveproof.config.schema.json",
+  "version": 1,
+  "name": "Second sign-in is rejected",
+  "target": {
+    "demo": "invalid-session"
+  },
+  "page": "/profile",
+  "field": "#display-name",
+  "saveButton": "#save",
+  "expectedMessage": "Saved",
+  "messageSelector": "#status",
+  "scope": "account",
+  "deadlineMs": 3000,
+  "pollIntervalMs": 250
+}
