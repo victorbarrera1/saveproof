@@ -40,7 +40,8 @@ export function emitPlaywrightTest(cfg: SaveProofConfig, report?: SaveProofRepor
     const scenario = (cfg.target as { demo: string }).demo;
     lines.push(`// Start the synthetic app first: npx saveproof demo-app --scenario ${scenario} --port ${DEMO_APP_DEFAULT_PORT}`);
   }
-  lines.push("// Run: npx playwright test <this file>   (set SAVEPROOF_BASE_URL to point at another server)");
+  lines.push("// Run it inside a Playwright project (one with a playwright.config.ts whose testDir holds this file):");
+  lines.push("//   npx playwright test   (set SAVEPROOF_BASE_URL to point at another server)");
   lines.push('import { expect, test, type Page } from "@playwright/test";');
   lines.push("");
   lines.push(`const BASE_URL = process.env.SAVEPROOF_BASE_URL ?? ${q(defaultBase)};`);
