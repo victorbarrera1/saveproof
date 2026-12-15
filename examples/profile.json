@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/saveproof.config.schema.json",
+  "version": 1,
+  "name": "Profile display name (HTTP 200 with a logic error)",
+  "target": {
+    "demo": "http200-logic-error"
+  },
+  "page": "/profile",
+  "field": "#display-name",
+  "saveButton": "#save",
+  "expectedMessage": "Saved",
+  "messageSelector": "#status",
+  "scope": "account",
+  "deadlineMs": 3000,
+  "pollIntervalMs": 250
+}

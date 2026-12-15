@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/saveproof.config.schema.json",
+  "version": 1,
+  "name": "Write applied 1.2 s after the confirmation",
+  "target": {
+    "demo": "delayed-write",
+    "writeDelayMs": 1200
+  },
+  "page": "/profile",
+  "field": "#display-name",
+  "saveButton": "#save",
+  "expectedMessage": "Saved",
+  "messageSelector": "#status",
+  "scope": "account",
+  "deadlineMs": 3000,
+  "pollIntervalMs": 250
+}

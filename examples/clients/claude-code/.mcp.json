@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "saveproof": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/saveproof/dist/mcp/server.js"],
+      "env": {}
+    }
+  }
+}
