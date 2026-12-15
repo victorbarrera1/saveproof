@@ -51,6 +51,9 @@ export async function verifySave(input: SaveProofConfig, options: VerifyOptions 
   const now = (): number => Math.round(performance.now() - t0);
   const isDemo = "demo" in cfg.target;
 
+  // Fail fast on missing ${env:NAME} variables, before a browser starts.
+  for (const s of cfg.login?.steps ?? []) if (s.action === "fill") resolveEnv(s.value);
+
   const selection = await selectDriver(options.driver ?? "auto", isDemo);
   log(`driver: ${selection.used} (${selection.reason})`);
 
@@ -118,8 +121,10 @@ export async function verifySave(input: SaveProofConfig, options: VerifyOptions 
     const primary = await driver.newSession(sessionOpts);
     sessions.push(primary);
     if (cfg.login !== undefined) {
-      const ok = await login(primary, cfg.login, baseUrl, cfg, "login:primary", step);
-      if (!ok) throw new Inconclusive("primary_login_failed", "Could not sign in with the configured login, so nothing was tested.");
+      const failure = await login(primary, cfg.login, baseUrl, cfg, "login:primary", step);
+      if (failure !== null) {
+        throw new Inconclusive("primary_login_failed", `Could not sign in with the configured login (${failure}), so nothing was tested.`);
+      }
     }
 
     await openPage(primary, pageUrl, "open-page", step);
@@ -174,15 +179,15 @@ export async function verifySave(input: SaveProofConfig, options: VerifyOptions 
       const fresh = await driver.newSession(sessionOpts);
       sessions.push(fresh);
       readerSession = fresh;
-      const ok = cfg.login === undefined ? true : await login(fresh, cfg.login, baseUrl, cfg, "login:fresh-session", step);
-      if (!ok) {
+      const failure = cfg.login === undefined ? null : await login(fresh, cfg.login, baseUrl, cfg, "login:fresh-session", step);
+      if (failure !== null) {
         checks.push({
           name: "fresh-session",
           required: true,
           result: "inconclusive",
           attempts: [],
           firstSeenAtMs: null,
-          detail: "A clean browser could not sign in to the same account, so the account-wide check could not run.",
+          detail: `A clean browser could not sign in to the same account (${failure}), so the account-wide check could not run.`,
         });
       } else {
         checks.push(
@@ -265,7 +270,7 @@ async function login(
   cfg: SaveProofConfig,
   name: string,
   step: StepFn,
-): Promise<boolean> {
+): Promise<string | null> {
   try {
     await step(name, async () => {
       await session.goto(new URL(loginCfg.path, baseUrl).toString());
@@ -281,10 +286,10 @@ async function login(
         throw new Error(`sign-in did not show "${loginCfg.success.text}"`);
       }
     });
-    return true;
+    return null;
   } catch (err) {
     if (isEnvironmentLike(err) || (err as Error).name === "ConfigError") throw err;
-    return false;
+    return shortError(err);
   }
 }
 
