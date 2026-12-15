@@ -36,6 +36,7 @@ describe.skipIf(!chromium)("acceptance criteria (Playwright driver, Chromium)", 
     expect(r.verdict).toBe("fail");
     expect(r.reason).toBe("not_persisted_after_reload");
     expect(r.misleadingConfirmation).toBe(true);
+    expect(r.writes.map((w) => `${w.method} ${new URL(w.url).pathname} ${w.status}`)).toEqual(["POST /api/profile 200"]);
   });
 
   it("passes localStorage-only for device and fails it for account", async () => {
