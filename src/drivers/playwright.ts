@@ -71,16 +71,13 @@ class PlaywrightSession implements PageSession {
       pending.set(req, entry);
       this.writeLog.push(entry);
     });
-    page.on("requestfinished", (req) => {
-      const entry = pending.get(req);
+    // "response" fires when the headers arrive, before the page's own code sees them,
+    // so the status is recorded before the app can show its confirmation.
+    page.on("response", (res) => {
+      const entry = pending.get(res.request());
       if (entry === undefined) return;
-      pending.delete(req);
-      void req
-        .response()
-        .then((res) => {
-          entry.status = res?.status() ?? null;
-        })
-        .catch(() => undefined);
+      pending.delete(res.request());
+      entry.status = res.status();
     });
     page.on("requestfailed", (req) => pending.delete(req));
   }
