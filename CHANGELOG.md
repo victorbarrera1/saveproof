@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-15
+
+### Security
+- Development dependency Vitest updated from 3.2.7 to 5.1.2. `npm audit` reported two
+  critical advisories in tinypool and one moderate in @vitest/mocker. They affected
+  only running the test suite; the runtime dependencies had none.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added

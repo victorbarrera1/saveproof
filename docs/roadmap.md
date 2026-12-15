@@ -1,6 +1,6 @@
 # Roadmap
 
-## 0.1.0 (this release)
+## 0.1.x (this release)
 - Engine with reload, fresh signed-in session and server reader checks, bounded deadline.
 - CLI (`verify`, `schema`, `demo-app`), versioned JSON, exit codes.
 - MCP stdio server with `verify_save`.
