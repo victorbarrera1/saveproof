@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Unit and integration tests (jsdom and Chromium)
+        run: npm test
+      - name: MCP protocol test
+        run: npm run test:mcp
+      - name: Demo with the default driver (Chromium)
+        run: npm run demo
+      - name: Emitted Playwright test fails on the bug and passes on the fix
+        run: |
+          set -u
+          node dist/cli.js demo-app --scenario http200-logic-error --port 4173 > /tmp/bug.log 2>&1 &
+          BUG=$!
+          sleep 2
+          node dist/cli.js verify -c examples/profile.json --emit-test-file ci-emitted/saveproof.spec.ts || test $? -eq 1
+          if npx playwright test ci-emitted/saveproof.spec.ts --reporter=line; then
+            echo "Emitted test passed against the buggy app" && exit 1
+          fi
+          kill $BUG
+          node dist/cli.js demo-app --scenario correct --port 4173 > /tmp/fix.log 2>&1 &
+          FIX=$!
+          sleep 2
+          npx playwright test ci-emitted/saveproof.spec.ts --reporter=line
+          kill $FIX
