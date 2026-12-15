@@ -27,7 +27,7 @@ Real example from the demo (`examples/profile.json`, `--deadline 600`, start of 
   "schemaVersion": "1.0",
   "tool": {
     "name": "saveproof",
-    "version": "0.1.1"
+    "version": "0.1.2"
   },
   "name": "Profile display name (HTTP 200 with a logic error)",
   "verdict": "fail",

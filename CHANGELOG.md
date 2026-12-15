@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-15
+
+### Fixed
+- Playwright driver: the HTTP status of the write is recorded when the response
+  arrives, so a fast `requestfinished` event no longer reports "no response".
+- The emitted Playwright test documents that it runs inside a Playwright project, and
+  CI runs it with its own `playwright.config.ts`.
+
 ## [0.1.1] - 2026-12-15
 
 ### Security
