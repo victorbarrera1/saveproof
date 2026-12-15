@@ -1,0 +1,10 @@
+# Copy to <your-project>/.codex/config.toml (trusted projects only)
+# or merge into ~/.codex/config.toml.
+[mcp_servers.saveproof]
+command = "node"
+args = ["/ABSOLUTE/PATH/TO/saveproof/dist/mcp/server.js"]
+# configPath arguments are resolved from this directory.
+cwd = "/ABSOLUTE/PATH/TO/your-project"
+startup_timeout_sec = 20
+# An account-scope check waits up to its deadline twice; leave room for it.
+tool_timeout_sec = 180
