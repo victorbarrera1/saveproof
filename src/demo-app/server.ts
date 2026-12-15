@@ -252,7 +252,7 @@ function loginPage(): string {
 <div id="login-status" role="status" data-state="idle"></div>
 <script>
   document.getElementById("sign-in").addEventListener("click", function () {
-    var status = document.getElementById("login-status");
+    var statusEl = document.getElementById("login-status");
     fetch("/api/login", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -262,11 +262,11 @@ function loginPage(): string {
         password: document.getElementById("password").value
       })
     }).then(function (res) {
-      status.dataset.state = res.ok ? "ok" : "error";
-      status.textContent = res.ok ? "Signed in" : "Sign-in rejected";
+      statusEl.dataset.state = res.ok ? "ok" : "error";
+      statusEl.textContent = res.ok ? "Signed in" : "Sign-in rejected";
     }).catch(function () {
-      status.dataset.state = "error";
-      status.textContent = "Network error";
+      statusEl.dataset.state = "error";
+      statusEl.textContent = "Network error";
     });
   });
 </script>`,
@@ -286,27 +286,27 @@ function saveScript(scenario: DemoScenario): string {
   if (stored !== null) field.value = stored;
   save.addEventListener("click", function () {
     localStorage.setItem("profile.displayName", field.value);
-    status.textContent = "Saved";
+    statusEl.textContent = "Saved";
   });`;
   }
   if (scenario === "http200-logic-error") {
     return `
   save.addEventListener("click", function () {
-    status.textContent = "Saving…";
+    statusEl.textContent = "Saving…";
     post().then(function (res) {
       // BUG (http200-logic-error): trusts the HTTP status and ignores body.ok.
-      status.textContent = res.ok ? "Saved" : "Could not save";
+      statusEl.textContent = res.ok ? "Saved" : "Could not save";
     });
   });`;
   }
   return `
   save.addEventListener("click", function () {
-    status.textContent = "Saving…";
+    statusEl.textContent = "Saving…";
     post().then(function (res) {
       return res.json().then(function (body) {
-        status.textContent = res.ok && body.ok ? "Saved" : "Could not save";
+        statusEl.textContent = res.ok && body.ok ? "Saved" : "Could not save";
       });
-    }).catch(function () { status.textContent = "Could not save"; });
+    }).catch(function () { statusEl.textContent = "Could not save"; });
   });`;
 }
 
@@ -324,7 +324,7 @@ function profilePage(scenario: DemoScenario, displayName: string): string {
 <script>
   var field = document.getElementById("display-name");
   var save = document.getElementById("save");
-  var status = document.getElementById("status");
+  var statusEl = document.getElementById("status");
   function post() {
     return fetch("/api/profile", {
       method: "POST",
