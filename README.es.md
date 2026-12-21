@@ -7,6 +7,8 @@ verde de «Guardado» no es prueba. SaveProof te da un veredicto con la evidenci
 
 [Read in English](README.md)
 
+![demo de saveproof en la terminal](docs/demo.gif)
+
 ```text
 $ saveproof verify --config examples/local-only-account.json --driver jsdom
 FAIL  Saved only in localStorage, account scope
