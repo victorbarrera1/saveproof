@@ -1,0 +1,15 @@
+$ saveproof verify --config examples/local-only-account.json --driver jsdom
+FAIL  Saved only in localStorage, account scope
+  The app said "Saved", but a clean browser signed in to the same account
+  still sees the old value. The change only lives on this device.
+
+  scope: account   deadline: 3000 ms   driver: jsdom
+  wrote: "saveproof-mxoffv3b-9774e4"   previous: "Ada Example"
+  confirmation "Saved": shown after 3 ms
+  writes: none (no request left the page)
+
+  PASS         reload         New value seen 15 ms after saving.
+                              seen: new@15ms
+  FAIL         fresh-session  After the deadline it still shows the previous value (12 attempts).
+                              seen: old@105ms old@369ms old@635ms … old@3011ms
+  total: 3248 ms
