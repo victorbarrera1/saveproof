@@ -7,6 +7,8 @@ toast is not proof. SaveProof gives you a verdict with the evidence.
 
 [Leer en español](README.es.md)
 
+![saveproof demo in the terminal](docs/demo.gif)
+
 ```text
 $ saveproof verify --config examples/local-only-account.json --driver jsdom
 FAIL  Saved only in localStorage, account scope
